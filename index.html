@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <div class="image-wrapper">
+    </div>
+        <div class="image-wrapperr">
+    </div>
+
+
+    <script>
+
+        let dogApi = "https://dog.ceo/api/breeds/image/random";
+
+        let imageWrapper = document.querySelector('.image-wrapper');
+
+        fetch(dogApi).then( (response) => {
+            return response.json();
+        }).then((data) => {
+            console.log(data) 
+            imageWrapper.innerHTML = `<img src="${data.message}" alt="dog" />`
+        })
+
+        let foxApi = "https://randomfox.ca/floof";
+
+        let imageWrapperr = document.querySelector('.image-wrapperr');
+
+        fetch(foxApi).then( (response) => {
+            return response.json();
+        }).then((data) => {
+            console.log(data) 
+            imageWrapperr.innerHTML = `<img src="${data.image}" alt="fox" />`
+        })
+
+    </script>
+
+</body>
+</html>
+
